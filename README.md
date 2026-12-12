@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ValoraLocal
 
-## Getting Started
+ValoraLocal is a web application for collecting customer feedback. A business shares a survey link or QR code, customers submit feedback, and an authorized dashboard summarizes the responses.
 
-First, run the development server:
+## How it fits together
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- The Next.js application provides the survey, dashboard, and subscription screens.
+- Firebase and Firestore hold application data. The repository includes Firestore rules and separate Firebase client and server code.
+- Server-side integrations handle payment and subscription events from Mercado Pago and PayPal.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Directory | Responsibility |
+| --- | --- |
+| [`app/`](app/) | Survey pages, dashboard, and Next.js endpoints. |
+| [`firebase/`](firebase/) | Firebase initialization and application integration. |
+| [`components/`](components/) | Shared user interface and feedback flows. |
+| [`firestore.rules`](firestore.rules) | Firestore access rules. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Development
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The dependency lockfile supports `npm ci`, and the project defines `npm run dev`, `npm run build`, and `npm run lint`. For end-to-end development, configure a separate Firebase project and test credentials for whichever payment integrations are being exercised. The old demo URL is currently unavailable.
